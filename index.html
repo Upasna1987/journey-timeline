@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SympleHost Journey Map Timeline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 100vw;
+            padding: 1rem;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem 1.5rem;
+            rounded: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .journey-container {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .flow-section {
+            margin-bottom: 2rem;
+        }
+
+        .flow-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .flow-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .flow-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #374151;
+        }
+
+        .flow-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .flow-badge.direct {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+
+        .flow-badge.ota {
+            background: linear-gradient(135deg, #7c3aed, #5b21b6);
+            color: white;
+        }
+
+        .journey-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .journey-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .host-journey .journey-icon {
+            background: linear-gradient(135deg, #9333ea, #7c3aed);
+            color: white;
+        }
+
+        .guest-journey .journey-icon {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: white;
+        }
+
+        .journey-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .journey-subtitle {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 1.5rem 0;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .timeline-track {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0 0.5rem;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 2rem;
+            right: 2rem;
+            height: 3px;
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        .timeline-line.direct {
+            background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 50%, #10b981 100%);
+        }
+
+        .timeline-line.ota {
+            background: linear-gradient(90deg, #7c3aed 0%, #5b21b6 50%, #dc2626 100%);
+        }
+
+        .stage-pill {
+            position: relative;
+            background: white;
+            border: 2px solid;
+            border-radius: 1.5rem;
+            padding: 0.5rem 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+            max-width: 140px;
+            text-align: center;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            margin: 0 0.125rem;
+        }
+
+        .stage-pill:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stage-pill.active {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .stage-pill.pre-booking {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+        }
+
+        .stage-pill.booking {
+            border-color: #10b981;
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+        }
+
+        .stage-pill.pre-arrival {
+            border-color: #f59e0b;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+        }
+
+        .stage-pill.during-stay {
+            border-color: #8b5cf6;
+            background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+        }
+
+        .stage-pill.post-stay {
+            border-color: #6b7280;
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+        }
+
+        /* OTA-specific stage styling */
+        .stage-pill[data-flow-type="ota"] {
+            border-left: 4px solid #7c3aed;
+        }
+
+        .stage-pill[data-flow-type="ota"].booking {
+            border-color: #7c3aed;
+            background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+        }
+
+        .stage-pill[data-flow-type="ota"]:before {
+            content: "📱";
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #7c3aed;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            z-index: 3;
+        }
+
+        /* Email mockup indicators */
+        .email-mockup-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            color: #3b82f6;
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+        }
+
+        .email-mockup-indicator:hover {
+            background-color: #f3f4f6;
+        }
+
+        .envelope-icon {
+            width: 14px;
+            height: 14px;
+            opacity: 0.8;
+        }
+
+        /* Email mockup modal */
+        .email-mockup-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .email-mockup-modal.show {
+            display: flex;
+        }
+
+        .email-mockup-content {
+            background: white;
+            border-radius: 12px;
+            padding: 0;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .email-mockup-header {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .email-mockup-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            max-height: 60vh;
+        }
+
+        .stage-title {
+            font-weight: 700;
+            font-size: 0.7rem;
+            margin-bottom: 0.1rem;
+            line-height: 1.0;
+        }
+
+        .stage-phase {
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+            opacity: 0.7;
+        }
+
+        .gap-indicators {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            display: flex;
+            gap: 2px;
+        }
+
+        .gap-badge {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            font-size: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .gap-critical {
+            background: #ef4444;
+        }
+
+        .gap-high {
+            background: #f59e0b;
+        }
+
+        .detail-panel {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 500px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .detail-panel.open {
+            right: 0;
+        }
+
+        .detail-header {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-close {
+            background: #f3f4f6;
+            border: none;
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+        }
+
+        .detail-content {
+            padding: 1.5rem;
+        }
+
+        .detail-section {
+            margin-bottom: 2rem;
+        }
+
+        .detail-section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #374151;
+        }
+
+        .touchpoint-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .touchpoint {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid;
+        }
+
+        .touchpoint.exists {
+            background: #f0fdf4;
+            border-left-color: #10b981;
+        }
+
+        .touchpoint.partial {
+            background: #fffbeb;
+            border-left-color: #f59e0b;
+        }
+
+        .touchpoint.missing {
+            background: #fef2f2;
+            border-left-color: #ef4444;
+        }
+
+        .touchpoint-icon {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .jobs-list {
+            list-style: none;
+        }
+
+        .jobs-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .jobs-list li::before {
+            content: "•";
+            color: #9333ea;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .gap-item {
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid;
+        }
+
+        .gap-item.critical {
+            background: #fef2f2;
+            border-left-color: #ef4444;
+        }
+
+        .gap-item.high {
+            background: #fffbeb;
+            border-left-color: #f59e0b;
+        }
+
+        .gap-item.medium {
+            background: #fefce8;
+            border-left-color: #eab308;
+        }
+
+        .gap-item.low {
+            background: #eff6ff;
+            border-left-color: #3b82f6;
+        }
+
+        .gap-priority {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .gap-priority.critical {
+            background: #ef4444;
+            color: white;
+        }
+
+        .gap-priority.high {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .gap-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .gap-solution {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                gap: 1rem;
+            }
+
+            .detail-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            .stage-pill {
+                min-width: 140px;
+                padding: 0.75rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>SympleHost Journey Map</h1>
+            <p>Interactive timeline visualization of host operations and guest experiences</p>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">16</span>
+                    <span class="stat-label">Journey Stages</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Critical Gaps</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">18</span>
+                    <span class="stat-label">High Priority</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">4.7★</span>
+                    <span class="stat-label">Satisfaction</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Host Journey -->
+        <div class="journey-container host-journey">
+            <div class="journey-header">
+                <div class="journey-icon">👥</div>
+                <div>
+                    <div class="journey-title">Host Journey</div>
+                    <div class="journey-subtitle">From inquiry management to post-stay follow-up</div>
+                </div>
+            </div>
+            
+            <!-- Direct Booking Flow -->
+            <div class="flow-section">
+                <div class="flow-header">
+                    <span class="flow-label">Direct Booking Flow</span>
+                    <span class="flow-badge direct">Direct</span>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-line direct"></div>
+                    <div class="timeline-track" id="host-direct-timeline">
+                        <!-- Direct booking stages will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- OTA Booking Flow -->
+            <div class="flow-section">
+                <div class="flow-header">
+                    <span class="flow-label">OTA Booking Flow</span>
+                    <span class="flow-badge ota">OTA</span>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-line ota"></div>
+                    <div class="timeline-track" id="host-ota-timeline">
+                        <!-- OTA booking stages will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guest Journey -->
+        <div class="journey-container guest-journey">
+            <div class="journey-header">
+                <div class="journey-icon">👤</div>
+                <div>
+                    <div class="journey-title">Guest Journey</div>
+                    <div class="journey-subtitle">From discovery to advocacy and repeat bookings</div>
+                </div>
+            </div>
+            
+            <!-- Direct Booking Flow -->
+            <div class="flow-section">
+                <div class="flow-header">
+                    <span class="flow-label">Direct Booking Flow</span>
+                    <span class="flow-badge direct">Direct</span>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-line direct"></div>
+                    <div class="timeline-track" id="guest-direct-timeline">
+                        <!-- Direct booking stages will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- OTA Booking Flow -->
+            <div class="flow-section">
+                <div class="flow-header">
+                    <span class="flow-label">OTA Booking Flow</span>
+                    <span class="flow-badge ota">OTA</span>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-line ota"></div>
+                    <div class="timeline-track" id="guest-ota-timeline">
+                        <!-- OTA booking stages will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Panel -->
+    <div class="overlay" id="overlay"></div>
+    <div class="detail-panel" id="detail-panel">
+        <div class="detail-header">
+            <h2 id="detail-title"></h2>
+            <button class="detail-close" onclick="closeDetail()">×</button>
+        </div>
+        <div class="detail-content" id="detail-content">
+            <!-- Content will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Email Mockup Modal -->
+    <div class="email-mockup-modal" id="email-mockup-modal">
+        <div class="email-mockup-content">
+            <div class="email-mockup-header">
+                <h3 id="email-mockup-title">Email Template Preview</h3>
+                <button onclick="closeEmailMockup()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #666;">×</button>
+            </div>
+            <div class="email-mockup-body" id="email-mockup-body">
+                <!-- Email content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Journey Data - Direct Booking Flow
+        const hostDirectStages = [
+            {
+                id: 'inquiry',
+                title: 'Inquiry & Lead Generation',
+                phase: 'pre-booking',
+                description: 'Guest reaches out with initial inquiry through various channels',
+                color: 'blue',
+                icon: '📧',
+                touchpoints: [
+                    { id: 'inbox', type: 'platform', description: 'Guest inquiry arrives in unified inbox', status: 'exists' },
+                    { id: 'whatsapp', type: 'whatsapp', description: 'WhatsApp message from potential guest', status: 'exists' },
+                    { id: 'instagram', type: 'instagram', description: 'Instagram DM inquiry', status: 'exists' },
+                    { id: 'ai-draft-replies', type: 'platform', description: '🤖 AI assistant prepares draft replies', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'Review inquiry details',
+                    'Check property/service availability', 
+                    'Assess guest requirements',
+                    'Prepare personalized response (AI-assisted 🤖)'
+                ],
+                platformSections: [
+                    { name: 'Inbox', path: '/inbox', status: 'exists' },
+                    { name: 'Autopilot (AI Assistant)', path: '/autopilot', status: 'partial' }
+                ],
+                gaps: [
+                    { id: 'ai-response-system', description: 'AI assistant needs enhanced templates and response suggestions for common inquiries', priority: 'high', suggestedSolution: 'Implement comprehensive AI response system with saved templates' }
+                ]
+            },
+            {
+                id: 'quote',
+                title: 'Quote Creation & Management',
+                phase: 'pre-booking',
+                description: 'Create and send detailed quotations with pricing and terms',
+                color: 'yellow',
+                icon: '📄',
+                touchpoints: [
+                    { id: 'quote-send', type: 'email', description: '✉️ Send detailed quote to guest via email', status: 'exists' },
+                    { id: 'guest-portal-link', type: 'platform', description: 'Send link to Guest Portal (sympletrip.com) for quote viewing', status: 'exists' },
+                    { id: 'quote-followup', type: 'platform', description: 'Track quote status and follow up', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'Calculate pricing based on dates and guest count',
+                    'Set payment terms and schedule',
+                    'Add special conditions or discounts',
+                    'Send professional quote document',
+                    'Send guest portal link for quote access',
+                    'Track quote expiration and follow up'
+                ],
+                platformSections: [
+                    { name: 'Leads Management', path: '/leads', status: 'exists' },
+                    { name: 'Guest Portal (sympletrip.com)', path: '#', status: 'exists' }
+                ],
+                gaps: [
+                    { id: 'multi-currency-enhancement', description: 'Multi-currency support exists but needs enhanced display options for international guests', priority: 'medium', suggestedSolution: 'Improve currency conversion display and guest experience' }
+                ]
+            },
+            {
+                id: 'conversion',
+                title: 'Conversion to Booking',
+                phase: 'booking',
+                description: 'Quote accepted and converted to confirmed booking upon payment',
+                color: 'green',
+                icon: '💳',
+                touchpoints: [
+                    { id: 'payment-received', type: 'email', description: '✉️ Payment confirmation notification', status: 'exists' },
+                    { id: 'booking-confirmation', type: 'platform', description: 'Booking appears in calendar', status: 'partial' },
+                    { id: 'guest-portal-booking', type: 'platform', description: 'Booking info available in Guest Portal', status: 'exists' },
+                    { id: 'invoice-generation', type: 'platform', description: 'Automated invoice generation', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'Process payment securely',
+                    'Convert quote to confirmed booking',
+                    'Update availability calendar',
+                    'Send booking confirmation',
+                    'Generate invoice/receipt',
+                    'Update guest portal with booking details'
+                ],
+                platformSections: [
+                    { name: 'Property Bookings', path: '/bookings/listings', status: 'partial' },
+                    { name: 'Service Bookings', path: '/bookings/services', status: 'partial' },
+                    { name: 'Guest Portal (sympletrip.com)', path: '#', status: 'exists' }
+                ],
+                gaps: [
+                    { id: 'payment-processing', description: 'No integrated payment processing', priority: 'critical', suggestedSolution: 'Integrate Stripe Connect for payments' }
+                ]
+            },
+            {
+                id: 'customer-management',
+                title: 'Customer Profile Management',
+                phase: 'booking',
+                description: 'Create or update customer profile with booking history',
+                color: 'orange',
+                icon: '👤',
+                touchpoints: [
+                    { id: 'profile-creation', type: 'platform', description: 'Guest profile created/updated', status: 'missing' }
+                ],
+                jobsToBeDone: [
+                    'Create or update guest profile',
+                    'Add booking to guest history',
+                    'Tag guest preferences',
+                    'Note special requirements',
+                    'Set VIP status if applicable'
+                ],
+                platformSections: [
+                    { name: 'Customers', path: '/customers', status: 'missing' }
+                ],
+                gaps: [
+                    { id: 'customer-module', description: 'Complete Customer CRM module not built', priority: 'critical', suggestedSolution: 'Build comprehensive Customer management system' },
+                    { id: 'guest-profiles', description: 'No detailed guest profiles with history', priority: 'high', suggestedSolution: 'Create rich guest profiles with tags and notes' }
+                ]
+            },
+            {
+                id: 'pre-arrival',
+                title: 'Pre-Arrival Preparation',
+                phase: 'pre-arrival',
+                description: 'Structured pre-arrival communication with T-7 KYC, T-24 digital manual, and upsell opportunities',
+                color: 'blue',
+                icon: '🕐',
+                touchpoints: [
+                    { id: 't-7-kyc', type: 'email', description: 'T-7: KYC verification and check-in steps (via Guest Portal)', status: 'exists' },
+                    { id: 't-24-manual', type: 'platform', description: 'T-24: Digital house manual (sympletrip.com)', status: 'exists' },
+                    { id: 'upsell-offers', type: 'email', description: 'Upsell: Airport transfer, early check-in offers', status: 'exists' },
+                    { id: 'access-codes', type: 'sms', description: 'Share door codes securely', status: 'exists' },
+                    { id: 'welcome-message', type: 'whatsapp', description: 'Pre-arrival welcome message', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'T-7: Send KYC and check-in requirements via Guest Portal',
+                    'T-24: Provide digital house manual access',
+                    'Offer upsell services (airport transfer, early check-in)',
+                    'Schedule and confirm cleaning service',
+                    'Prepare access codes/keys',
+                    'Stock property with supplies',
+                    'Share local recommendations via Guest Portal',
+                    'Confirm special requests are arranged'
+                ],
+                platformSections: [
+                    { name: 'Guest Portal (sympletrip.com)', path: '#', status: 'exists' },
+                    { name: 'Services', path: '/services', status: 'exists' },
+                    { name: 'Local Places', path: '/local-places', status: 'exists' },
+                    { name: 'Autopilot (AI Assistant)', path: '/autopilot', status: 'partial' }
+                ],
+                gaps: [
+                    { id: 'guest-portal-enhancement', description: 'Guest Portal automation for T-7 KYC and T-24 digital manual needs enhancement for MVP', priority: 'high', suggestedSolution: 'Complete Guest Portal automation system with timed communications' }
+                ]
+            },
+            {
+                id: 'during-stay',
+                title: 'Guest Stay Support',
+                phase: 'during-stay',
+                description: 'Monitor and support guest during stay via WhatsApp with AI assistant support',
+                color: 'green',
+                icon: '💬',
+                touchpoints: [
+                    { id: 'whatsapp-ai-support', type: 'whatsapp', description: '🤖 WhatsApp AI assistant for guest support', status: 'exists' },
+                    { id: 'guest-messages', type: 'whatsapp', description: 'Real-time guest communication', status: 'exists' },
+                    { id: 'guest-portal-services', type: 'platform', description: 'Guest Portal service bookings and local info', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'Monitor guest messages via WhatsApp',
+                    'Respond to requests quickly (AI-assisted 🤖)',
+                    'Handle maintenance via WhatsApp AI assistant',
+                    'Suggest additional services via Guest Portal',
+                    'Handle any issues or complaints through existing channels',
+                    'Provide local information and upsells'
+                ],
+                platformSections: [
+                    { name: 'WhatsApp AI Assistant', path: '/autopilot', status: 'exists' },
+                    { name: 'Guest Portal (sympletrip.com)', path: '#', status: 'exists' },
+                    { name: 'Services', path: '/services', status: 'exists' }
+                ],
+                gaps: [
+                    { id: 'ai-assistant-enhancement', description: 'WhatsApp AI assistant needs enhanced maintenance and issue resolution capabilities', priority: 'medium', suggestedSolution: 'Improve AI assistant for comprehensive guest support' }
+                ]
+            },
+            {
+                id: 'checkout',
+                title: 'Check-out Process',
+                phase: 'post-stay',
+                description: 'T-1 day checkout communication with upsell opportunities and payment settlement',
+                color: 'purple',
+                icon: '🚪',
+                touchpoints: [
+                    { id: 't-1-checkout', type: 'email', description: 'T-1: Checkout message with upsell opportunities', status: 'exists' },
+                    { id: 'upsell-transport', type: 'whatsapp', description: 'Upsell: Transport, late checkout options', status: 'exists' },
+                    { id: 'guest-portal-checkout', type: 'platform', description: 'Guest Portal checkout instructions', status: 'exists' },
+                    { id: 'payment-settlement', type: 'platform', description: 'Manual payment settlement', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'T-1: Send checkout message via email/WhatsApp',
+                    'Offer upsell services (transport, late checkout)',
+                    'Provide checkout instructions via Guest Portal',
+                    'Conduct property inspection',
+                    'Settle payments manually',
+                    'Process security deposit return',
+                    'Schedule cleaning for next guest'
+                ],
+                platformSections: [
+                    { name: 'Guest Portal (sympletrip.com)', path: '#', status: 'exists' },
+                    { name: 'WhatsApp AI Assistant', path: '/autopilot', status: 'exists' },
+                    { name: 'Services (Upsells)', path: '/services', status: 'exists' }
+                ],
+                gaps: [
+                    { id: 'automated-payment-settlement', description: 'Manual payment settlement process needs automation', priority: 'medium', suggestedSolution: 'Implement automated payment settlement system' }
+                ]
+            },
+            {
+                id: 'post-stay',
+                title: 'Post-Stay Follow-up',
+                phase: 'post-stay',
+                description: 'T+1, T+2 follow-up sequence for reviews and relationship nurturing',
+                color: 'purple',
+                icon: '⭐',
+                touchpoints: [
+                    { id: 't-1-thank-you', type: 'whatsapp', description: 'T+1: Thank you message', status: 'exists' },
+                    { id: 't-2-review-request', type: 'email', description: 'T+2: Review request via Guest Portal', status: 'exists' },
+                    { id: 'guest-portal-review', type: 'platform', description: 'Guest Portal review submission', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'T+1: Send thank you message via WhatsApp',
+                    'T+2: Request review via email directing to Guest Portal',
+                    'Enable review submission through Guest Portal',
+                    'Update guest profile with stay notes',
+                    'Add to marketing list for future campaigns',
+                    'Send future booking incentives'
+                ],
+                platformSections: [
+                    { name: 'Guest Portal (sympletrip.com)', path: '#', status: 'exists' },
+                    { name: 'WhatsApp AI Assistant', path: '/autopilot', status: 'exists' },
+                    { name: 'Reviews', path: '/reviews', status: 'partial' }
+                ],
+                gaps: [
+                    { id: 'loyalty-program-enhancement', description: 'Guest loyalty and rewards program needs development for repeat bookings', priority: 'medium', suggestedSolution: 'Create comprehensive loyalty program with Guest Portal integration' }
+                ]
+            }
+        ];
+
+        // OTA Booking Flow - Host Journey
+        const hostOTAStages = [
+            {
+                id: 'ota-notification',
+                title: 'OTA Booking Notification',
+                phase: 'booking',
+                description: 'Receive booking notification from OTA platform (Booking.com, Airbnb, etc.)',
+                color: 'purple',
+                icon: '🔔',
+                flowType: 'ota',
+                touchpoints: [
+                    { id: 'inbox-notification', type: 'platform', description: 'OTA booking notification in inbox', status: 'exists' },
+                    { id: 'calendar-sync', type: 'platform', description: 'Booking appears in calendar sync', status: 'exists' },
+                    { id: 'ota-email', type: 'email', description: 'Email notification from OTA', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'Review OTA booking details',
+                    'Verify guest information from OTA',
+                    'Confirm booking acceptance',
+                    'Update internal calendar if needed'
+                ],
+                platformSections: [
+                    { name: 'Inbox', path: '/inbox', status: 'exists' },
+                    { name: 'Bookings Calendar', path: '/bookings/calendar', status: 'exists' }
+                ],
+                gaps: [
+                    { id: 'ota-integration', description: 'Limited OTA platform integration', priority: 'high', suggestedSolution: 'Implement direct API connections with major OTAs' },
+                    { id: 'auto-confirmation', description: 'No automated booking confirmation workflow', priority: 'medium', suggestedSolution: 'Add automatic booking acceptance rules' }
+                ]
+            },
+            {
+                id: 'ota-customer-management',
+                title: 'OTA Customer Profile',
+                phase: 'booking',
+                description: 'Create customer profile from OTA booking data',
+                color: 'orange',
+                icon: '👤',
+                flowType: 'ota',
+                touchpoints: [
+                    { id: 'ota-profile-import', type: 'platform', description: 'Import guest data from OTA', status: 'partial' }
+                ],
+                jobsToBeDone: [
+                    'Import guest details from OTA booking',
+                    'Create or update customer profile',
+                    'Note OTA source and booking details',
+                    'Tag guest preferences from OTA data',
+                    'Set guest communication preferences'
+                ],
+                platformSections: [
+                    { name: 'Customers', path: '/customers', status: 'missing' }
+                ],
+                gaps: [
+                    { id: 'ota-data-import', description: 'No automatic guest data import from OTAs', priority: 'high', suggestedSolution: 'Build OTA guest data import system' },
+                    { id: 'duplicate-detection', description: 'No duplicate guest detection across channels', priority: 'medium', suggestedSolution: 'Add guest matching algorithm' }
+                ]
+            },
+            {
+                id: 'ota-pre-arrival',
+                title: 'Pre-Arrival Preparation',
+                phase: 'pre-arrival',
+                description: 'Limited pre-arrival communication via OTA platform only - no guest portal access',
+                color: 'blue',
+                icon: '🕐',
+                flowType: 'ota',
+                touchpoints: [
+                    { id: 'ota-messaging', type: 'platform', description: 'Message guest through OTA platform only', status: 'partial' },
+                    { id: 'qr-code-prep', type: 'platform', description: 'Prepare QR code for check-in access to local info', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'Schedule cleaning service (internal)',
+                    'Prepare access codes/keys',
+                    'Send basic check-in instructions via OTA',
+                    'Prepare QR code for guest portal access at check-in',
+                    'Prepare property for arrival',
+                    'Stock supplies and amenities'
+                ],
+                platformSections: [
+                    { name: 'Services (Internal)', path: '/services', status: 'exists' },
+                    { name: 'OTA Platform', path: '#', status: 'external' }
+                ],
+                gaps: [
+                    { id: 'ota-communication-limits', description: 'OTA platforms restrict direct host-guest communication before arrival', priority: 'low', suggestedSolution: 'Focus on check-in QR code strategy for guest engagement' }
+                ]
+            },
+            {
+                id: 'ota-during-stay',
+                title: 'Guest Stay Support',
+                phase: 'during-stay',
+                description: 'Guest portal access via QR code/WhatsApp for local info, upsells, and services with signup opportunity',
+                color: 'green',
+                icon: '💬',
+                flowType: 'ota',
+                touchpoints: [
+                    { id: 'qr-code-access', type: 'platform', description: 'QR code access to sympletrip.com guest portal', status: 'exists' },
+                    { id: 'whatsapp-links', type: 'whatsapp', description: 'WhatsApp links to local info and services', status: 'exists' },
+                    { id: 'guest-portal-signup', type: 'platform', description: 'Guest signup on sympletrip.com for 10% discounts', status: 'exists' },
+                    { id: 'ota-platform-messages', type: 'platform', description: 'Emergency messages through OTA platform', status: 'partial' }
+                ],
+                jobsToBeDone: [
+                    'Provide QR code access at check-in for guest portal',
+                    'Enable WhatsApp access to local guides and services',
+                    'Offer guest signup on sympletrip.com for discounts',
+                    'Share local recommendations via QR code',
+                    'Handle upsell services outside OTA platform',
+                    'Respond to emergency requests via OTA if needed'
+                ],
+                platformSections: [
+                    { name: 'Guest Portal (sympletrip.com)', path: '#', status: 'exists' },
+                    { name: 'WhatsApp Local Info', path: '/local-places', status: 'exists' },
+                    { name: 'Services (Direct Booking)', path: '/services', status: 'exists' }
+                ],
+                gaps: [
+                    { id: 'ota-discount-integration', description: 'Direct service booking discounts for OTA guests need seamless integration', priority: 'medium', suggestedSolution: 'Implement OTA guest discount system in guest portal' }
+                ]
+            },
+            {
+                id: 'ota-checkout',
+                title: 'Check-out Process',
+                phase: 'post-stay',
+                description: 'Manage OTA guest departure with platform constraints',
+                color: 'purple',
+                icon: '🚪',
+                flowType: 'ota',
+                touchpoints: [
+                    { id: 'ota-checkout-message', type: 'platform', description: 'Checkout instructions via OTA', status: 'missing' },
+                    { id: 'property-inspection', type: 'platform', description: 'Post-checkout property inspection', status: 'partial' }
+                ],
+                jobsToBeDone: [
+                    'Send check-out instructions via OTA',
+                    'Conduct property inspection',
+                    'Report damages to OTA if needed',
+                    'Schedule cleaning for next guest',
+                    'Update booking status in system'
+                ],
+                platformSections: [
+                    { name: 'Property Management', path: '/properties', status: 'partial' }
+                ],
+                gaps: [
+                    { id: 'ota-checkout-automation', description: 'No automated OTA checkout process', priority: 'medium', suggestedSolution: 'Integrate OTA checkout workflows' },
+                    { id: 'damage-reporting-ota', description: 'No streamlined damage reporting to OTAs', priority: 'low', suggestedSolution: 'Build OTA damage reporting system' }
+                ]
+            },
+            {
+                id: 'ota-post-stay',
+                title: 'Post-Stay Follow-up',
+                phase: 'post-stay',
+                description: 'Limited follow-up opportunities with OTA booking constraints',
+                color: 'purple',
+                icon: '⭐',
+                flowType: 'ota',
+                touchpoints: [
+                    { id: 'ota-review-request', type: 'platform', description: 'Request review through OTA platform', status: 'manual' },
+                    { id: 'direct-follow-up', type: 'email', description: 'Direct follow-up if contact collected', status: 'missing' }
+                ],
+                jobsToBeDone: [
+                    'Encourage guest to leave OTA review',
+                    'Follow up directly if contact available',
+                    'Update guest profile with stay notes',
+                    'Analyze booking performance',
+                    'Optimize listing based on feedback'
+                ],
+                platformSections: [
+                    { name: 'OTA Reviews', path: '#', status: 'missing' },
+                    { name: 'Analytics', path: '/analytics', status: 'missing' }
+                ],
+                gaps: [
+                    { id: 'ota-review-automation', description: 'No automated OTA review requests', priority: 'high', suggestedSolution: 'Integrate OTA review request systems' },
+                    { id: 'cross-channel-remarketing', description: 'No remarketing to OTA guests for direct bookings', priority: 'low', suggestedSolution: 'Build guest remarketing system' }
+                ]
+            }
+        ];
+
+        // Guest Journey - Direct Booking Flow
+        const guestDirectStages = [
+            {
+                id: 'discovery',
+                title: 'Property/Service Discovery',
+                phase: 'pre-booking',
+                description: 'Guest discovers and explores available properties/services',
+                color: 'blue',
+                icon: '🔍',
+                touchpoints: [
+                    { id: 'direct-website', type: 'website', description: 'Browse direct booking website', status: 'exists' },
+                    { id: 'social-discovery', type: 'instagram', description: 'Discover via Instagram/Facebook posts', status: 'partial' },
+                    { id: 'google-search', type: 'website', description: 'Find via search engine results', status: 'partial' }
+                ],
+                jobsToBeDone: [
+                    'Browse available properties/services',
+                    'Check availability for dates',
+                    'Compare pricing and amenities',
+                    'View photos and descriptions',
+                    'Read reviews from past guests'
+                ],
+                platformSections: [
+                    { name: 'Direct Booking Website', path: '/websites', status: 'exists' }
+                ],
+                gaps: [
+                    { id: 'seo-optimization', description: 'Websites not optimized for search engines', priority: 'high', suggestedSolution: 'Implement SEO best practices and local search optimization' },
+                    { id: 'availability-checker', description: 'No real-time availability checker', priority: 'high', suggestedSolution: 'Add live availability calendar widget' }
+                ]
+            },
+            {
+                id: 'inquiry',
+                title: 'Initial Inquiry',
+                phase: 'pre-booking',
+                description: 'Guest reaches out with questions or booking interest',
+                color: 'yellow',
+                icon: '💭',
+                touchpoints: [
+                    { id: 'whatsapp-contact', type: 'whatsapp', description: 'Contact via WhatsApp', status: 'exists' },
+                    { id: 'instagram-dm', type: 'instagram', description: 'Send Instagram DM', status: 'exists' },
+                    { id: 'website-form', type: 'website', description: 'Submit inquiry form on website', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'Ask about availability',
+                    'Inquire about pricing',
+                    'Request specific amenities/services',
+                    'Get local area information',
+                    'Understand booking terms'
+                ],
+                platformSections: [
+                    { name: 'Autopilot', path: '/autopilot', status: 'partial' }
+                ],
+                gaps: [
+                    { id: 'intelligent-chatbot', description: 'Missing AI chatbot with booking capabilities', priority: 'high', suggestedSolution: 'Implement smart chatbot that can check availability and pricing' },
+                    { id: 'instant-quotes', description: 'No instant quote generation for standard inquiries', priority: 'medium', suggestedSolution: 'Add automatic quote generation for common date ranges' }
+                ]
+            },
+            {
+                id: 'quote-review',
+                title: 'Quote Review & Decision',
+                phase: 'pre-booking',
+                description: 'Guest receives and evaluates personalized quote',
+                color: 'green',
+                icon: '📋',
+                touchpoints: [
+                    { id: 'quote-email', type: 'email', description: 'Receive detailed quote via email', status: 'missing' },
+                    { id: 'quote-clarification', type: 'whatsapp', description: 'Ask clarifying questions about quote', status: 'partial' }
+                ],
+                jobsToBeDone: [
+                    'Review pricing breakdown',
+                    'Understand payment terms',
+                    'Compare with other options',
+                    'Ask questions about inclusions',
+                    'Make booking decision'
+                ],
+                platformSections: [
+                    { name: 'Guest Portal', path: '/guest-portal', status: 'missing' }
+                ],
+                gaps: [
+                    { id: 'guest-portal', description: 'No guest portal for quote review and booking', priority: 'critical', suggestedSolution: 'Build guest self-service portal for quote management' }
+                ]
+            },
+            {
+                id: 'booking-payment',
+                title: 'Booking & Payment',
+                phase: 'booking',
+                description: 'Guest completes booking and payment process',
+                color: 'green',
+                icon: '💳',
+                touchpoints: [
+                    { id: 'payment-link', type: 'email', description: 'Receive secure payment link', status: 'missing' },
+                    { id: 'payment-completion', type: 'website', description: 'Complete payment online', status: 'missing' },
+                    { id: 'booking-confirmation', type: 'email', description: 'Receive booking confirmation', status: 'missing' }
+                ],
+                jobsToBeDone: [
+                    'Review final booking details',
+                    'Complete secure payment',
+                    'Sign digital contract/agreement',
+                    'Receive booking confirmation',
+                    'Add to personal calendar'
+                ],
+                platformSections: [
+                    { name: 'Payment Gateway', path: '/payments', status: 'missing' }
+                ],
+                gaps: [
+                    { id: 'secure-payments', description: 'No integrated secure payment processing', priority: 'critical', suggestedSolution: 'Integrate Stripe/PayPal for secure payments' },
+                    { id: 'digital-contracts', description: 'No digital contract signing capability', priority: 'high', suggestedSolution: 'Add e-signature functionality for rental agreements' }
+                ]
+            },
+            {
+                id: 'pre-arrival-prep',
+                title: 'Pre-Arrival Preparation', 
+                phase: 'pre-arrival',
+                description: 'Guest receives T-7 KYC, T-24 digital manual via Guest Portal, plus upsell opportunities',
+                color: 'blue',
+                icon: '🕐',
+                touchpoints: [
+                    { id: 't-7-kyc-guest', type: 'email', description: 'T-7: Access Guest Portal for KYC verification', status: 'exists' },
+                    { id: 't-24-digital-manual', type: 'platform', description: 'T-24: Digital house manual via sympletrip.com', status: 'exists' },
+                    { id: 'upsell-services', type: 'email', description: 'Upsell offers: Airport transfer, early check-in', status: 'exists' },
+                    { id: 'local-recommendations', type: 'platform', description: 'Local places via Guest Portal', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'T-7: Complete KYC verification via Guest Portal',
+                    'T-24: Review digital house manual',
+                    'Consider upsell services (airport transfer, early check-in)',
+                    'Access local area recommendations',
+                    'Understand check-in process',
+                    'Plan arrival logistics',
+                    'Use Guest Portal for questions/clarifications'
+                ],
+                platformSections: [
+                    { name: 'Guest Portal (sympletrip.com)', path: '#', status: 'exists' },
+                    { name: 'Local Places', path: '/local-places', status: 'exists' }
+                ],
+                gaps: [
+                    { id: 'guest-portal-mobile-optimization', description: 'Guest Portal needs mobile optimization for better guest experience', priority: 'medium', suggestedSolution: 'Optimize Guest Portal for mobile devices and app-like experience' }
+                ]
+            },
+            {
+                id: 'arrival-checkin',
+                title: 'Arrival & Check-in',
+                phase: 'during-stay',
+                description: 'Guest arrives with digital house manual and Guest Portal access',
+                color: 'orange',
+                icon: '📍',
+                touchpoints: [
+                    { id: 'access-codes', type: 'sms', description: 'Receive door codes/keyless entry', status: 'exists' },
+                    { id: 'welcome-message', type: 'whatsapp', description: 'Welcome message upon arrival', status: 'exists' },
+                    { id: 'digital-house-manual', type: 'platform', description: 'Access digital house manual via Guest Portal', status: 'exists' },
+                    { id: 'guest-portal-checkin', type: 'platform', description: 'Check-in confirmation via sympletrip.com', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'Locate the property easily',
+                    'Access property securely',
+                    'Complete check-in requirements',
+                    'Familiarize with property features',
+                    'Report any immediate issues'
+                ],
+                platformSections: [
+                    { name: 'Guest Portal', path: '/guest-portal', status: 'missing' }
+                ],
+                gaps: [
+                    { id: 'secure-access', description: 'No secure digital access code delivery system', priority: 'high', suggestedSolution: 'Implement secure, time-limited access code system' },
+                    { id: 'digital-guidebook', description: 'No digital house manual or guidebook', priority: 'medium', suggestedSolution: 'Create interactive digital guidebook' }
+                ]
+            },
+            {
+                id: 'during-stay-experience',
+                title: 'During Stay Experience',
+                phase: 'during-stay',
+                description: 'Guest enjoys stay and accesses support as needed',
+                color: 'green',
+                icon: '🏠',
+                touchpoints: [
+                    { id: 'support-whatsapp', type: 'whatsapp', description: 'Contact host for support', status: 'exists' },
+                    { id: 'service-booking', type: 'platform', description: 'Book additional services', status: 'exists' }
+                ],
+                jobsToBeDone: [
+                    'Resolve any property issues quickly',
+                    'Book additional services',
+                    'Get local recommendations',
+                    'Report maintenance needs',
+                    'Enjoy the experience'
+                ],
+                platformSections: [
+                    { name: 'Services Booking', path: '/services', status: 'exists' },
+                    { name: 'Support Chat', path: '/inbox', status: 'partial' }
+                ],
+                gaps: [
+                    { id: 'concierge-platform', description: 'No dedicated concierge chat system', priority: 'medium', suggestedSolution: 'Build concierge service platform' },
+                    { id: 'issue-reporting', description: 'No structured issue reporting portal', priority: 'medium', suggestedSolution: 'Create guest issue reporting system with photos' }
+                ]
+            },
+            {
+                id: 'checkout-process',
+                title: 'Check-out Process',
+                phase: 'post-stay', 
+                description: 'Guest completes check-out and departure',
+                color: 'blue',
+                icon: '🚪',
+                touchpoints: [
+                    { id: 'checkout-reminder', type: 'sms', description: 'Check-out time reminder', status: 'missing' },
+                    { id: 'checkout-instructions', type: 'email', description: 'Check-out procedure instructions', status: 'missing' }
+                ],
+                jobsToBeDone: [
+                    'Complete property check-out steps',
+                    'Return keys/access cards',
+                    'Report any damages honestly',
+                    'Leave property in good condition'
+                ],
+                platformSections: [
+                    { name: 'Guest Portal', path: '/guest-portal', status: 'missing' }
+                ],
+                gaps: [
+                    { id: 'automated-checkout', description: 'No automated check-out reminder system', priority: 'medium', suggestedSolution: 'Automate check-out reminders and instructions' },
+                    { id: 'deposit-transparency', description: 'No transparency on security deposit status', priority: 'high', suggestedSolution: 'Provide real-time deposit status updates' }
+                ]
+            },
+            {
+                id: 'post-stay-engagement',
+                title: 'Post-Stay Follow-up',
+                phase: 'post-stay',
+                description: 'Guest provides feedback and considers future bookings',
+                color: 'purple',
+                icon: '⭐',
+                touchpoints: [
+                    { id: 'thank-you-message', type: 'whatsapp', description: 'Thank you message from host', status: 'partial' },
+                    { id: 'review-request', type: 'email', description: 'Request to leave a review', status: 'missing' },
+                    { id: 'future-discounts', type: 'email', description: 'Incentives for future bookings', status: 'missing' }
+                ],
+                jobsToBeDone: [
+                    'Share feedback about the experience',
+                    'Leave reviews on relevant platforms',
+                    'Consider booking again in the future',
+                    'Recommend to friends/family'
+                ],
+                platformSections: [
+                    { name: 'Reviews', path: '/reviews', status: 'missing' }
+                ],
+                gaps: [
+                    { id: 'review-platform', description: 'No integrated review collection system', priority: 'high', suggestedSolution: 'Build review collection and display platform' },
+                    { id: 'loyalty-program', description: 'No repeat guest loyalty program', priority: 'medium', suggestedSolution: 'Create loyalty program with benefits for repeat guests' }
+                ]
+            }
+        ];
+
+        // Guest Journey - OTA Booking Flow
+        const guestOTAStages = [
+            {
+                id: 'ota-booking',
+                title: 'OTA Platform Booking',
+                phase: 'booking',
+                description: 'Guest completes booking directly on OTA platform (Booking.com, Airbnb, etc.)',
+                color: 'purple',
+                icon: '🏢',
+                flowType: 'ota',
+                touchpoints: [
+                    { id: 'ota-search', type: 'website', description: 'Search and browse on OTA platform', status: 'external' },
+                    { id: 'ota-payment', type: 'website', description: 'Complete payment on OTA platform', status: 'external' },
+                    { id: 'ota-confirmation', type: 'email', description: 'Receive booking confirmation from OTA', status: 'external' }
+                ],
+                jobsToBeDone: [
+                    'Search properties on OTA platform',
+                    'Compare options and read reviews',
+                    'Complete booking and payment',
+                    'Receive confirmation details',
+                    'Save booking information'
+                ],
+                platformSections: [
+                    { name: 'External OTA Platform', path: '#', status: 'external' }
+                ],
+                gaps: [
+                    { id: 'direct-booking-incentive', description: 'No incentives to book direct instead of OTA', priority: 'medium', suggestedSolution: 'Create direct booking incentive programs' },
+                    { id: 'ota-guest-capture', description: 'No system to capture OTA guest contacts for direct marketing', priority: 'low', suggestedSolution: 'Implement guest contact collection workflow' }
+                ]
+            },
+            {
+                id: 'ota-pre-arrival-guest',
+                title: 'Pre-Arrival Information',
+                phase: 'pre-arrival',
+                description: 'Receive pre-arrival information primarily through OTA platform',
+                color: 'blue',
+                icon: '📋',
+                flowType: 'ota',
+                touchpoints: [
+                    { id: 'ota-messages', type: 'platform', description: 'Messages from host via OTA platform', status: 'partial' },
+                    { id: 'ota-app-notifications', type: 'platform', description: 'Notifications through OTA mobile app', status: 'external' },
+                    { id: 'direct-contact-attempt', type: 'whatsapp', description: 'Host attempts direct contact', status: 'partial' }
+                ],
+                jobsToBeDone: [
+                    'Check OTA app/email for host messages',
+                    'Receive check-in instructions',
+                    'Get local area information if provided',
+                    'Plan arrival logistics',
+                    'Note any special requirements',
+                    'Optionally provide direct contact to host'
+                ],
+                platformSections: [
+                    { name: 'OTA Platform Communication', path: '#', status: 'external' }
+                ],
+                gaps: [
+                    { id: 'limited-communication', description: 'Restricted communication channels through OTA', priority: 'medium', suggestedSolution: 'Encourage direct contact exchange' },
+                    { id: 'delayed-information', description: 'Delayed or limited pre-arrival information', priority: 'low', suggestedSolution: 'Optimize OTA messaging templates' }
+                ]
+            },
+            {
+                id: 'ota-arrival-checkin-guest',
+                title: 'Arrival & Check-in',
+                phase: 'during-stay',
+                description: 'Check-in process with potential communication delays',
+                color: 'orange',
+                icon: '🗝️',
+                flowType: 'ota',
+                touchpoints: [
+                    { id: 'ota-checkin-instructions', type: 'platform', description: 'Check-in instructions via OTA', status: 'partial' },
+                    { id: 'direct-host-contact', type: 'whatsapp', description: 'Direct contact with host if available', status: 'partial' },
+                    { id: 'property-access', type: 'sms', description: 'Access codes or key pickup', status: 'missing' }
+                ],
+                jobsToBeDone: [
+                    'Follow OTA-provided check-in instructions',
+                    'Locate property using provided directions',
+                    'Access property securely',
+                    'Complete any required check-in steps',
+                    'Report any immediate issues',
+                    'Establish direct communication if possible'
+                ],
+                platformSections: [
+                    { name: 'OTA Support', path: '#', status: 'external' }
+                ],
+                gaps: [
+                    { id: 'access-code-delays', description: 'Delayed access code delivery through OTA', priority: 'high', suggestedSolution: 'Implement backup direct communication' },
+                    { id: 'limited-support', description: 'Limited immediate support options', priority: 'medium', suggestedSolution: 'Provide emergency contact information' }
+                ]
+            },
+            {
+                id: 'ota-during-stay-guest',
+                title: 'During Stay Experience',
+                phase: 'during-stay',
+                description: 'QR code access to Guest Portal, sympletrip.com signup for 10% discounts on local services',
+                color: 'green',
+                icon: '🏠',
+                flowType: 'ota',
+                touchpoints: [
+                    { id: 'qr-code-guest-portal', type: 'platform', description: 'QR code access to sympletrip.com at check-in', status: 'exists' },
+                    { id: 'guest-signup-discount', type: 'platform', description: 'Sign up for 10% discount on services', status: 'exists' },
+                    { id: 'whatsapp-local-access', type: 'whatsapp', description: 'WhatsApp links for local guides and services', status: 'exists' },
+                    { id: 'ota-support-messages', type: 'platform', description: 'Emergency support via OTA platform', status: 'partial' }
+                ],
+                jobsToBeDone: [
+                    'Enjoy stay experience',
+                    'Access local guides via QR code at check-in',
+                    'Sign up on sympletrip.com for 10% service discounts',
+                    'Book local services directly outside OTA platform',
+                    'Use WhatsApp links for local recommendations',
+                    'Contact host via available channels for support',
+                    'Use OTA platform only for emergency issues'
+                ],
+                platformSections: [
+                    { name: 'Guest Portal (sympletrip.com)', path: '#', status: 'exists' },
+                    { name: 'Local Services (Direct)', path: '/services', status: 'exists' },
+                    { name: 'WhatsApp Local Guides', path: '/local-places', status: 'exists' }
+                ],
+                gaps: [
+                    { id: 'seamless-signup-process', description: 'OTA guest signup process needs to be seamless with instant discount activation', priority: 'medium', suggestedSolution: 'Optimize signup UX for OTA guests with immediate benefit delivery' }
+                ]
+            },
+            {
+                id: 'ota-checkout-guest',
+                title: 'Check-out Process',
+                phase: 'post-stay',
+                description: 'Check-out with potential communication barriers',
+                color: 'blue',
+                icon: '👋',
+                flowType: 'ota',
+                touchpoints: [
+                    { id: 'ota-checkout-instructions', type: 'platform', description: 'Check-out instructions via OTA', status: 'missing' },
+                    { id: 'direct-checkout-confirm', type: 'whatsapp', description: 'Direct check-out confirmation', status: 'partial' },
+                    { id: 'ota-departure-notice', type: 'platform', description: 'Departure notification to OTA', status: 'manual' }
+                ],
+                jobsToBeDone: [
+                    'Follow provided check-out procedures',
+                    'Leave property in good condition',
+                    'Return keys or confirm departure',
+                    'Report any damages honestly',
+                    'Confirm successful departure'
+                ],
+                platformSections: [
+                    { name: 'OTA Platform', path: '#', status: 'external' }
+                ],
+                gaps: [
+                    { id: 'checkout-confusion', description: 'Unclear check-out procedures via OTA', priority: 'medium', suggestedSolution: 'Provide clear checkout instructions early' },
+                    { id: 'deposit-uncertainty', description: 'Unclear security deposit status through OTA', priority: 'low', suggestedSolution: 'Clarify OTA deposit policies' }
+                ]
+            },
+            {
+                id: 'ota-post-stay-guest',
+                title: 'Post-Stay Review & Follow-up',
+                phase: 'post-stay',
+                description: 'Post-stay experience limited to OTA platform review system',
+                color: 'purple',
+                icon: '⭐',
+                flowType: 'ota',
+                touchpoints: [
+                    { id: 'ota-review-invitation', type: 'email', description: 'OTA review request email', status: 'external' },
+                    { id: 'host-review-request', type: 'platform', description: 'Host requests review via OTA', status: 'partial' },
+                    { id: 'direct-follow-up', type: 'email', description: 'Direct follow-up from host if contact collected', status: 'missing' }
+                ],
+                jobsToBeDone: [
+                    'Receive review invitation from OTA',
+                    'Leave honest review on OTA platform',
+                    'Rate host and property',
+                    'Consider booking again for future trips',
+                    'Share experience with friends/family'
+                ],
+                platformSections: [
+                    { name: 'OTA Review System', path: '#', status: 'external' }
+                ],
+                gaps: [
+                    { id: 'limited-remarketing', description: 'No direct remarketing opportunities', priority: 'medium', suggestedSolution: 'Collect guest contact for future direct bookings' },
+                    { id: 'review-only-feedback', description: 'Feedback limited to OTA review system', priority: 'low', suggestedSolution: 'Create additional feedback collection methods' }
+                ]
+            }
+        ];
+
+        // Utility functions
+        function getPhaseClass(phase) {
+            return phase.replace('-', '');
+        }
+
+        function createStagePill(stage) {
+            const criticalGaps = stage.gaps.filter(gap => gap.priority === 'critical').length;
+            const highGaps = stage.gaps.filter(gap => gap.priority === 'high').length;
+
+            const pill = document.createElement('div');
+            pill.className = `stage-pill ${getPhaseClass(stage.phase)}`;
+            if (stage.flowType) {
+                pill.setAttribute('data-flow-type', stage.flowType);
+            }
+            pill.onclick = () => showDetail(stage);
+            
+            pill.innerHTML = `
+                <div class="stage-title">${stage.title}</div>
+                <div class="stage-phase">${stage.phase.replace('-', ' ')}</div>
+                ${criticalGaps > 0 || highGaps > 0 ? `
+                <div class="gap-indicators">
+                    ${criticalGaps > 0 ? `<div class="gap-badge gap-critical">${criticalGaps}</div>` : ''}
+                    ${highGaps > 0 ? `<div class="gap-badge gap-high">${highGaps}</div>` : ''}
+                </div>
+                ` : ''}
+            `;
+
+            return pill;
+        }
+
+        function showDetail(stage) {
+            const panel = document.getElementById('detail-panel');
+            const overlay = document.getElementById('overlay');
+            const title = document.getElementById('detail-title');
+            const content = document.getElementById('detail-content');
+
+            title.textContent = stage.title;
+
+            const flowBadge = stage.flowType ? `
+                <div style="display: inline-block; padding: 0.25rem 0.75rem; background: ${stage.flowType === 'ota' ? 'linear-gradient(135deg, #7c3aed, #5b21b6)' : 'linear-gradient(135deg, #3b82f6, #1d4ed8)'}; color: white; border-radius: 1rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-left: 0.5rem;">
+                    ${stage.flowType === 'ota' ? 'OTA FLOW' : 'DIRECT FLOW'}
+                </div>` : '';
+
+            content.innerHTML = `
+                <div class="detail-section">
+                    <p style="font-size: 1rem; color: #666; margin-bottom: 1rem;">${stage.description}</p>
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="display: inline-block; padding: 0.5rem 1rem; background: #f3f4f6; border-radius: 2rem; font-size: 0.85rem; color: #374151; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">
+                            ${stage.phase.replace('-', ' ')} Phase
+                        </div>
+                        ${flowBadge}
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Touchpoints (${stage.touchpoints.length})</h3>
+                    <div class="touchpoint-grid">
+                        ${stage.touchpoints.map(touchpoint => `
+                            <div class="touchpoint ${touchpoint.status}">
+                                <div class="touchpoint-icon">
+                                    ${touchpoint.type === 'email' ? '📧' : 
+                                      touchpoint.type === 'whatsapp' ? '💬' :
+                                      touchpoint.type === 'instagram' ? '📱' :
+                                      touchpoint.type === 'sms' ? '📱' :
+                                      touchpoint.type === 'website' ? '🌐' :
+                                      touchpoint.type === 'platform' ? '💻' : '📞'}
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                                        ${touchpoint.description}
+                                        ${touchpoint.type === 'email' && touchpoint.description.includes('✉️') ? 
+                                            `<span class="email-mockup-indicator" onclick="showEmailMockup('${touchpoint.id.includes('quote') ? 'quote-email' : touchpoint.id.includes('payment') ? 'payment-confirmation' : 'quote-email'}')">
+                                                <svg class="envelope-icon" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                                                </svg>
+                                                Preview
+                                            </span>` : ''
+                                        }
+                                    </div>
+                                    <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.7;">
+                                        ${touchpoint.type} • ${touchpoint.status}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Jobs to be Done (${stage.jobsToBeDone.length})</h3>
+                    <ul class="jobs-list">
+                        ${stage.jobsToBeDone.map(job => `<li>${job}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Platform Sections</h3>
+                    <div class="touchpoint-grid">
+                        ${stage.platformSections.map(section => `
+                            <div class="touchpoint ${section.status}">
+                                <div class="touchpoint-icon">💻</div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600;">${section.name}</div>
+                                    <div style="font-size: 0.8rem; opacity: 0.7;">${section.path} • ${section.status}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                ${stage.gaps.length > 0 ? `
+                <div class="detail-section">
+                    <h3>Gaps & Missing Features (${stage.gaps.length})</h3>
+                    ${stage.gaps.map(gap => `
+                        <div class="gap-item ${gap.priority}">
+                            <div class="gap-priority ${gap.priority}">${gap.priority} Priority</div>
+                            <div class="gap-title">${gap.description}</div>
+                            <div class="gap-solution"><strong>Solution:</strong> ${gap.suggestedSolution}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                ` : ''}
+            `;
+
+            panel.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetail() {
+            const panel = document.getElementById('detail-panel');
+            const overlay = document.getElementById('overlay');
+            
+            panel.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Initialize timelines
+        function initializeTimelines() {
+            const hostDirectTimeline = document.getElementById('host-direct-timeline');
+            const hostOTATimeline = document.getElementById('host-ota-timeline');
+            const guestDirectTimeline = document.getElementById('guest-direct-timeline');
+            const guestOTATimeline = document.getElementById('guest-ota-timeline');
+
+            // Clear existing content
+            if (hostDirectTimeline) hostDirectTimeline.innerHTML = '';
+            if (hostOTATimeline) hostOTATimeline.innerHTML = '';
+            if (guestDirectTimeline) guestDirectTimeline.innerHTML = '';
+            if (guestOTATimeline) guestOTATimeline.innerHTML = '';
+
+            // Add host direct booking stages
+            if (hostDirectTimeline) {
+                hostDirectStages.forEach(stage => {
+                    hostDirectTimeline.appendChild(createStagePill(stage));
+                });
+            }
+
+            // Add host OTA booking stages
+            if (hostOTATimeline) {
+                hostOTAStages.forEach(stage => {
+                    hostOTATimeline.appendChild(createStagePill(stage));
+                });
+            }
+
+            // Add guest direct booking stages
+            if (guestDirectTimeline) {
+                guestDirectStages.forEach(stage => {
+                    guestDirectTimeline.appendChild(createStagePill(stage));
+                });
+            }
+
+            // Add guest OTA booking stages
+            if (guestOTATimeline) {
+                guestOTAStages.forEach(stage => {
+                    guestOTATimeline.appendChild(createStagePill(stage));
+                });
+            }
+        }
+
+        // Close detail panel when clicking overlay
+        document.getElementById('overlay').onclick = closeDetail;
+
+        // Close detail panel with escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeDetail();
+            }
+        });
+
+        // Email mockup functions
+        function showEmailMockup(emailType) {
+            const modal = document.getElementById('email-mockup-modal');
+            const title = document.getElementById('email-mockup-title');
+            const body = document.getElementById('email-mockup-body');
+            
+            const emailTemplates = {
+                'quote-email': {
+                    title: 'Quote Email Template',
+                    content: `
+                        <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                            <div style="background: #7c3aed; color: white; padding: 20px; border-radius: 8px 8px 0 0;">
+                                <h2 style="margin: 0;">Your Personalized Quote</h2>
+                                <p style="margin: 5px 0 0 0; opacity: 0.9;">SympleHost Booking</p>
+                            </div>
+                            <div style="padding: 20px; background: white; border: 1px solid #e5e7eb;">
+                                <p>Hi [Guest Name],</p>
+                                <p>Thank you for your interest in our property! Here's your personalized quote:</p>
+                                
+                                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                                    <h3 style="margin-top: 0;">Booking Details</h3>
+                                    <p><strong>Property:</strong> [Property Name]</p>
+                                    <p><strong>Check-in:</strong> [Date] at 3:00 PM</p>
+                                    <p><strong>Check-out:</strong> [Date] at 11:00 AM</p>
+                                    <p><strong>Guests:</strong> [Number] guests</p>
+                                    <p><strong>Total:</strong> <span style="font-size: 1.2em; color: #059669;">$[Amount]</span></p>
+                                </div>
+                                
+                                <p>To proceed with your booking, please visit your Guest Portal:</p>
+                                <div style="text-align: center; margin: 20px 0;">
+                                    <a href="https://sympletrip.com/booking/[ID]" style="background: #7c3aed; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">View Full Quote & Book</a>
+                                </div>
+                                
+                                <p>Questions? Simply reply to this email or contact us via WhatsApp.</p>
+                                <p>Best regards,<br>Your SympleHost Team</p>
+                            </div>
+                        </div>
+                    `
+                },
+                'payment-confirmation': {
+                    title: 'Payment Confirmation Email',
+                    content: `
+                        <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                            <div style="background: #059669; color: white; padding: 20px; border-radius: 8px 8px 0 0;">
+                                <h2 style="margin: 0;">Payment Confirmed! 🎉</h2>
+                                <p style="margin: 5px 0 0 0; opacity: 0.9;">Booking Reference: #[REF]</p>
+                            </div>
+                            <div style="padding: 20px; background: white; border: 1px solid #e5e7eb;">
+                                <p>Hi [Guest Name],</p>
+                                <p>Great news! Your payment has been successfully processed and your booking is confirmed.</p>
+                                
+                                <div style="background: #ecfdf5; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #059669;">
+                                    <h3 style="margin-top: 0; color: #059669;">Your Booking is Confirmed</h3>
+                                    <p><strong>Amount Paid:</strong> $[Amount]</p>
+                                    <p><strong>Payment Method:</strong> [Card ending in ****]</p>
+                                    <p><strong>Transaction ID:</strong> [Transaction ID]</p>
+                                </div>
+                                
+                                <p>Your booking details and check-in information are now available in your Guest Portal:</p>
+                                <div style="text-align: center; margin: 20px 0;">
+                                    <a href="https://sympletrip.com/bookings/[ID]" style="background: #7c3aed; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Access Guest Portal</a>
+                                </div>
+                                
+                                <p><strong>What's Next?</strong></p>
+                                <ul>
+                                    <li>T-7 days: Complete KYC verification</li>
+                                    <li>T-24 hours: Access your digital house manual</li>
+                                    <li>Check-in day: Enjoy your stay!</li>
+                                </ul>
+                                
+                                <p>We're excited to host you!</p>
+                                <p>Best regards,<br>Your SympleHost Team</p>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            const template = emailTemplates[emailType] || {
+                title: 'Email Template',
+                content: '<p>Email template preview coming soon...</p>'
+            };
+            
+            title.textContent = template.title;
+            body.innerHTML = template.content;
+            modal.classList.add('show');
+        }
+        
+        function closeEmailMockup() {
+            const modal = document.getElementById('email-mockup-modal');
+            modal.classList.remove('show');
+        }
+        
+        // Close email mockup when clicking outside
+        document.getElementById('email-mockup-modal').onclick = function(e) {
+            if (e.target === this) {
+                closeEmailMockup();
+            }
+        };
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initializeTimelines);
+    </script>
+</body>
+</html>
